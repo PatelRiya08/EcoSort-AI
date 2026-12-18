@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSort AI | Smart E-Waste Management</title>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: #080D0B;
+            color: #F1F5F2;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body {
+            background:
+                radial-gradient(
+                    circle at 75% 40%,
+                    rgba(0, 224, 150, 0.09),
+                    transparent 38%
+                ),
+                #080D0B;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            width: 100%;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: relative;
+            z-index: 10;
+            border-bottom: 1px solid rgba(0, 224, 150, 0.12);
+            background: rgba(8, 13, 11, 0.9);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            color: #00E096;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .nav-tag {
+            color: #A0B3A8;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 45px 7%;
+            gap: 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 10px 17px;
+            border: 1px solid rgba(0, 224, 150, 0.35);
+            background: rgba(0, 224, 150, 0.07);
+            color: #00E096;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 67px);
+            line-height: 1.12;
+            font-weight: 800;
+            color: #F1F5F2;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: #00E096;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: #A0B3A8;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .start-btn {
+            border: none;
+            padding: 17px 34px;
+            border-radius: 12px;
+            background: linear-gradient(
+                110deg,
+                #00B879,
+                #00E096
+            );
+            color: #06120C;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 0 28px rgba(0, 224, 150, 0.2);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 38px rgba(0, 224, 150, 0.4);
+        }
+
+        /* SQUARE EARTH AREA */
+
+        .earth-area {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            max-width: 580px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #earth-container {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        #earth-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .earth-glow {
+            position: absolute;
+            width: 65%;
+            height: 65%;
+            border-radius: 50%;
+            background: rgba(0, 224, 150, 0.09);
+            filter: blur(80px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 55px 7% 75px;
+            background: #0D1510;
+            border-top: 1px solid rgba(0, 224, 150, 0.12);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            color: #F1F5F2;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #A0B3A8;
+            font-size: 14px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #15231B;
+            border: 1px solid #263D30;
+            border-radius: 17px;
+            padding: 28px;
+            transition: 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: #00E096;
+            box-shadow: 0 10px 30px rgba(0, 224, 150, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #00E096;
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .feature-card p {
+            color: #A0B3A8;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #080D0B;
+            border-top: 1px solid #263D30;
+            color: #82978A;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 60px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .earth-area {
+                width: min(90vw, 520px);
+                max-width: 520px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tag {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                height: 70px;
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .hero {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .earth-area {
+                width: min(90vw, 360px);
+            }
+
+            .features {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">♻️</span>
+            <span>EcoSort AI</span>
+        </div>
+
+        <div class="nav-tag">
+            SMART E-WASTE MANAGEMENT
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                🌍 TECHNOLOGY FOR A GREENER PLANET
+            </div>
+
+            <h1>
+                Give E-Waste a
+                <span>New Life.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover a smarter way to manage electronic waste.
+                EcoSort AI uses artificial intelligence to identify
+                electronic waste and guide you towards responsible
+                recycling.
+            </p>
+
+            <button
+                class="start-btn"
+                onclick="enterApplication()"
+            >
+                🚀 GET STARTED
+            </button>
+
+        </div>
+
+        <div class="earth-area">
+
+            <div class="earth-glow"></div>
+
+            <div id="earth-container"></div>
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <div class="section-heading">
+
+            <h2>Intelligent Recycling Experience</h2>
+
+            <p>
+                Small actions today can create a cleaner tomorrow.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Classification</h3>
+
+                <p>
+                    Identify electronic waste using our
+                    image classification model.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">♻️</div>
+
+                <h3>Smart Recycling</h3>
+
+                <p>
+                    Learn how to handle different electronic
+                    waste categories responsibly.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🌱</div>
+
+                <h3>Environmental Awareness</h3>
+
+                <p>
+                    Understand the importance of responsible
+                    electronic waste management.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        ♻️ EcoSort AI | Building a Sustainable Digital Future
+    </footer>
+
+    <script>
+        function enterApplication() {
+            window.parent.postMessage(
+                { type: "ecosort-start" },
+                "*"
+            );
+        }
+    </script>
+
+    <script type="module">
+
+        import * as THREE from "three";
+
+        // ====================================================
+        // SCENE
+        // ====================================================
+
+        const container = document.getElementById(
+            "earth-container"
+        );
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            45,
+            1,
+            0.1,
+            1000
+        );
+
+        // Increased camera distance so Earth and orbit rings fit.
+        camera.position.z = 5.8;
+
+        const renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true
+        });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+        );
+
+        renderer.setClearColor(
+            0x080D0B,
+            0
+        );
+
+        renderer.domElement.style.display = "block";
+
+        container.appendChild(
+            renderer.domElement
+        );
+
+        // ====================================================
+        // LIGHTING
+        // ====================================================
+
+        const ambientLight = new THREE.AmbientLight(
+            0xffffff,
+            1.1
+        );
+
+        scene.add(ambientLight);
+
+        const sunLight = new THREE.DirectionalLight(
+            0xffffff,
+            2.2
+        );
+
+        sunLight.position.set(5, 3, 5);
+
+        scene.add(sunLight);
+
+        const greenLight = new THREE.PointLight(
+            0x00E096,
+            2,
+            8
+        );
+
+        greenLight.position.set(-3, 1, 3);
+
+        scene.add(greenLight);
+
+        // ====================================================
+        // EARTH TEXTURE
+        // ====================================================
+
+        function createEarthTexture() {
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = 2048;
+            canvas.height = 1024;
+
+            const context = canvas.getContext("2d");
+
+            const gradient = context.createLinearGradient(
+                0, 0, 0, 1024
+            );
+
+            gradient.addColorStop(0, "#061B2A");
+            gradient.addColorStop(0.5, "#0B5260");
+            gradient.addColorStop(1, "#061B2A");
+
+            context.fillStyle = gradient;
+
+            context.fillRect(
+                0, 0, 2048, 1024
+            );
+
+            context.fillStyle = "#29A879";
+
+            const continents = [
+                [400, 250, 180, 110],
+                [520, 450, 100, 210],
+                [900, 260, 230, 140],
+                [1100, 450, 160, 210],
+                [1500, 270, 220, 150],
+                [1700, 540, 120, 90],
+                [250, 650, 150, 80]
+            ];
+
+            continents.forEach(
+                ([x, y, rx, ry]) => {
+
+                    context.beginPath();
+
+                    context.ellipse(
+                        x,
+                        y,
+                        rx,
+                        ry,
+                        Math.random() * 0.5,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    context.fill();
+
+                }
+            );
+
+            // Subtle surface details.
+
+            for (let i = 0; i < 350; i++) {
+
+                const x = Math.random() * 2048;
+                const y = Math.random() * 1024;
+
+                context.fillStyle =
+                    i % 2 === 0
+                        ? "rgba(130,220,160,0.16)"
+                        : "rgba(0,50,60,0.16)";
+
+                context.beginPath();
+
+                context.arc(
+                    x,
+                    y,
+                    Math.random() * 12 + 2,
+                    0,
+                    Math.PI * 2
+                );
+
+                context.fill();
+
+            }
+
+            const texture = new THREE.CanvasTexture(canvas);
+
+            texture.colorSpace = THREE.SRGBColorSpace;
+
+            return texture;
+        }
+
+        // ====================================================
+        // EARTH
+        // ====================================================
+
+        const earthGeometry = new THREE.SphereGeometry(
+            1.35,
+            96,
+            96
+        );
+
+        const earthMaterial = new THREE.MeshStandardMaterial({
+
+            map: createEarthTexture(),
+
+            roughness: 0.85,
+
+            metalness: 0.05
+
+        });
+
+        const earth = new THREE.Mesh(
+            earthGeometry,
+            earthMaterial
+        );
+
+        scene.add(earth);
+
+        // ====================================================
+        // ATMOSPHERE
+        // ====================================================
+
+        const atmosphereGeometry = new THREE.SphereGeometry(
+            1.43,
+            64,
+            64
+        );
+
+        const atmosphereMaterial = new THREE.MeshBasicMaterial({
+
+            color: 0x00E096,
+
+            transparent: true,
+
+            opacity: 0.12,
+
+            side: THREE.BackSide
+
+        });
+
+        const atmosphere = new THREE.Mesh(
+            atmosphereGeometry,
+            atmosphereMaterial
+        );
+
+        scene.add(atmosphere);
+
+        // ====================================================
+        // ORBIT RINGS
+        // ====================================================
+
+        const ringGeometry = new THREE.TorusGeometry(
+            1.85,
+            0.008,
+            8,
+            120
+        );
+
+        const ringMaterial = new THREE.MeshBasicMaterial({
+
+            color: 0x00E096,
+
+            transparent: true,
+
+            opacity: 0.65
+
+        });
+
+        const ring = new THREE.Mesh(
+            ringGeometry,
+            ringMaterial
+        );
+
+        ring.rotation.x = Math.PI / 2.5;
+        ring.rotation.y = 0.3;
+
+        scene.add(ring);
+
+        const secondRing = new THREE.Mesh(
+            ringGeometry,
+            ringMaterial
+        );
+
+        secondRing.rotation.x = Math.PI / 3;
+        secondRing.rotation.y = 1.1;
+
+        secondRing.scale.set(
+            1.12,
+            1.12,
+            1.12
+        );
+
+        scene.add(secondRing);
+
+        // ====================================================
+        // STARS
+        // ====================================================
+
+        const starGeometry = new THREE.BufferGeometry();
+
+        const starCount = 1500;
+
+        const starPositions = new Float32Array(
+            starCount * 3
+        );
+
+        for (let i = 0; i < starCount; i++) {
+
+            starPositions[i * 3] =
+                (Math.random() - 0.5) * 20;
+
+            starPositions[i * 3 + 1] =
+                (Math.random() - 0.5) * 20;
+
+            starPositions[i * 3 + 2] =
+                (Math.random() - 0.5) * 15;
+
+        }
+
+        starGeometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(
+                starPositions,
+                3
+            )
+        );
+
+        const starMaterial = new THREE.PointsMaterial({
+
+            color: 0xC6FFE9,
+
+            size: 0.025,
+
+            transparent: true,
+
+            opacity: 0.85
+
+        });
+
+        const stars = new THREE.Points(
+            starGeometry,
+            starMaterial
+        );
+
+        scene.add(stars);
+
+        // ====================================================
+        // FLOATING E-WASTE OBJECTS
+        // ====================================================
+
+        const floatingObjects = [];
+
+        const objectMaterials = [
+
+            new THREE.MeshStandardMaterial({
+                color: 0x00E096,
+                metalness: 0.6,
+                roughness: 0.3
+            }),
+
+            new THREE.MeshStandardMaterial({
+                color: 0x1C8B69,
+                metalness: 0.5,
+                roughness: 0.4
+            }),
+
+            new THREE.MeshStandardMaterial({
+                color: 0x8ACFB0,
+                metalness: 0.3,
+                roughness: 0.4
+            })
+
+        ];
+
+        function createFloatingObject(
+            geometry,
+            x,
+            y,
+            z,
+            scale
+        ) {
+
+            const material = objectMaterials[
+                Math.floor(
+                    Math.random() * objectMaterials.length
+                )
+            ];
+
+            const mesh = new THREE.Mesh(
+                geometry,
+                material
+            );
+
+            mesh.position.set(
+                x,
+                y,
+                z
+            );
+
+            mesh.scale.setScalar(scale);
+
+            scene.add(mesh);
+
+            floatingObjects.push({
+                mesh: mesh,
+                speed: Math.random() * 0.006 + 0.002,
+                offset: Math.random() * Math.PI * 2
+            });
+
+        }
+
+        createFloatingObject(
+            new THREE.BoxGeometry(0.16, 0.16, 0.16),
+            -1.9, 1.1, 0.2, 1
+        );
+
+        createFloatingObject(
+            new THREE.OctahedronGeometry(0.13),
+            1.9, -0.8, 0.2, 1
+        );
+
+        createFloatingObject(
+            new THREE.TorusGeometry(0.12, 0.035, 8, 20),
+            1.8, 1.1, -0.5, 1
+        );
+
+        createFloatingObject(
+            new THREE.BoxGeometry(0.12, 0.22, 0.1),
+            -1.8, -1.1, -0.5, 1
+        );
+
+        // ====================================================
+        // ANIMATION
+        // ====================================================
+
+        let animationTime = 0;
+
+        function animate() {
+
+            animationTime += 0.01;
+
+            earth.rotation.y += 0.0025;
+
+            atmosphere.rotation.y += 0.0025;
+
+            ring.rotation.z += 0.0015;
+
+            secondRing.rotation.z -= 0.001;
+
+            stars.rotation.y += 0.00015;
+
+            floatingObjects.forEach(
+                (object) => {
+
+                    object.mesh.rotation.x += object.speed;
+
+                    object.mesh.rotation.y += object.speed;
+
+                    object.mesh.position.y +=
+                        Math.sin(
+                            animationTime + object.offset
+                        ) * 0.0008;
+
+                }
+            );
+
+            renderer.render(
+                scene,
+                camera
+            );
+
+        }
+
+        renderer.setAnimationLoop(animate);
+
+        // ====================================================
+        // RESPONSIVE SQUARE RESIZE
+        // ====================================================
+
+        function resizeEarth() {
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            if (!width || !height) {
+                return;
+            }
+
+            // Keep the camera aspect ratio square.
+            camera.aspect = width / height;
+
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(
+                width,
+                height,
+                false
+            );
+
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio, 2)
+            );
+
+        }
+
+        const resizeObserver = new ResizeObserver(
+            resizeEarth
+        );
+
+        resizeObserver.observe(container);
+
+        window.addEventListener(
+            "resize",
+            resizeEarth
+        );
+
+        resizeEarth();
+
+    </script>
+
+</body>
+</html>

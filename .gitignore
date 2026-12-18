@@ -1,0 +1,25 @@
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Datasets
+dataset/
+dataset_split/
+
+# Temporary files
+tempCodeRunnerFile.py
+.DS_Store
+
+# Local databases
+data/*.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
